@@ -1,0 +1,43 @@
+{
+  "vi-en": [
+    {
+      "id": "vi-meeting-01",
+      "title": "Chào hỏi trong cuộc họp",
+      "chunks": [
+        { "sourceText": "Xin chào, rất vui được gặp bạn.", "translatedText": "Hello, it's nice to meet you." },
+        { "sourceText": "Tôi muốn trao đổi về kế hoạch tuần này.", "translatedText": "I'd like to discuss this week's plan." },
+        { "sourceText": "Chúng ta có thể bắt đầu lúc chín giờ không?", "translatedText": "Can we start at nine o'clock?" }
+      ]
+    },
+    {
+      "id": "vi-travel-01",
+      "title": "Hỏi đường khi du lịch",
+      "chunks": [
+        { "sourceText": "Xin lỗi, nhà ga ở hướng nào?", "translatedText": "Excuse me, which way is the train station?" },
+        { "sourceText": "Tôi có thể đi bộ đến đó không?", "translatedText": "Can I walk there?" },
+        { "sourceText": "Cảm ơn bạn đã giúp đỡ.", "translatedText": "Thank you for your help." }
+      ]
+    }
+  ],
+  "en-vi": [
+    {
+      "id": "en-cafe-01",
+      "title": "Gọi món ở quán cà phê",
+      "chunks": [
+        { "sourceText": "Could I have a cup of coffee, please?", "translatedText": "Cho tôi một tách cà phê nhé." },
+        { "sourceText": "Can I get it without sugar?", "translatedText": "Có thể pha không đường được không?" },
+        { "sourceText": "How much do I owe you?", "translatedText": "Tôi cần trả bao nhiêu tiền?" }
+      ]
+    },
+    {
+      "id": "en-meeting-01",
+      "title": "Trao đổi công việc",
+      "chunks": [
+        { "sourceText": "Let's review the project timeline.", "translatedText": "Hãy cùng xem lại tiến độ dự án." },
+        { "sourceText": "The first version is due next Friday.", "translatedText": "Bản đầu tiên cần hoàn thành vào thứ Sáu tới." },
+        { "sourceText": "Please send me your feedback by email.", "translatedText": "Vui lòng gửi góp ý cho tôi qua email." }
+      ]
+    }
+  ]
+}
+

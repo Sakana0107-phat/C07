@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <title>Bridge — phiên dịch mô phỏng Việt ↔ Anh</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="#"><span class="brand-icon">↔</span> bridge<span class="brand-period">.</span></a><span class="demo-label"><i></i> DEMO · DỮ LIỆU MÔ PHỎNG</span></header>
+    <section class="intro"><div class="eyebrow">C07 · REAL-TIME SPEECH TRANSLATION</div><h1>Hiểu nhau,<br><em>từng câu một.</em></h1><p>Mô phỏng phiên dịch hội thoại hai chiều Việt ↔ Anh qua WebSocket. Chọn đoạn hội thoại, gửi từng chunk và theo dõi pipeline nhận dạng, dịch, phản hồi.</p></section>
+    <section class="workbench">
+      <div class="controls">
+        <div class="control-title"><div><span class="eyebrow">PHIÊN HỘI THOẠI</span><h2>Bắt đầu thử nghiệm</h2></div><span id="status" class="status disconnected"><i></i> Chưa kết nối</span></div>
+        <div class="field"><label for="direction">Chiều phiên dịch</label><select id="direction"><option value="vi-en">Tiếng Việt → English</option><option value="en-vi">English → Tiếng Việt</option></select></div>
+        <div class="field"><label for="sample">Đoạn hội thoại mẫu</label><select id="sample"></select></div>
+        <div class="field"><label for="chunk-size">Kích thước chunk</label><div class="range-row"><input id="chunk-size" type="range" min="8" max="64" step="8" value="16"><output id="chunk-output">16 KiB</output></div><div class="field-hint">Dùng để mô phỏng kích thước payload truyền.</div></div>
+        <div class="button-row"><button id="start" class="button primary">Bắt đầu phiên <span>↗</span></button><button id="stop" class="button secondary" disabled>Kết thúc</button></div>
+        <div class="connection-note"><span class="lock">⌑</span> Chạy cục bộ · Không thu âm · Không gọi API ngoài</div>
+      </div>
+      <div class="conversation-panel">
+        <div class="panel-head"><div><span class="eyebrow">LUỒNG DỮ LIỆU</span><h2>Hội thoại</h2></div><button id="clear" class="quiet-button">Xóa</button></div>
+        <div id="conversation" class="conversation empty"><div class="empty-state"><div class="empty-orb">✧</div><strong>Sẵn sàng kết nối</strong><span>Bắt đầu phiên để gửi các đoạn dữ liệu mô phỏng.</span></div></div>
+        <div class="pipeline"><div class="pipeline-step" data-stage="asr"><span class="step-icon">01</span><div><b>Nhận dạng</b><small>ASR</small></div><output id="asr-latency">—</output></div><span class="pipe-arrow">›</span><div class="pipeline-step" data-stage="translation"><span class="step-icon">02</span><div><b>Phiên dịch</b><small>Translate</small></div><output id="translation-latency">—</output></div><span class="pipe-arrow">›</span><div class="pipeline-step" data-stage="tts"><span class="step-icon">03</span><div><b>Tạo giọng</b><small>TTS giả lập</small></div><output id="tts-latency">—</output></div></div>
+      </div>
+    </section>
+    <section class="metrics-strip"><div><span class="eyebrow">ĐẦU-CUỐI</span><strong id="e2e">—</strong><small>độ trễ chunk gần nhất</small></div><div><span class="eyebrow">CHUNK ĐÃ XỬ LÝ</span><strong id="processed">0 <small>/ 0</small></strong><small>trong phiên hiện tại</small></div><div><span class="eyebrow">DUNG LƯỢNG</span><strong id="payload">—</strong><small>payload mô phỏng / chunk</small></div><button id="export" class="button secondary" disabled>Tải CSV <span>↓</span></button></section>
+    <footer><span>Bridge · Dự án học tập C07</span><span>Pipeline mô phỏng, kết quả xác định theo bộ fixture.</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
+
