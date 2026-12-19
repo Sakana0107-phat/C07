@@ -24,26 +24,23 @@
 
 Độ chính xác hiện là khớp fixture do kết quả tra cứu xác định; số đo latency gồm độ trễ mô phỏng, không đại diện cho chất lượng hay hiệu năng của một mô hình AI thật. Payload TTS không phải âm thanh nghe được.
 
-## Lộ trình 4 tuần
+## Lộ trình 2 tuần
 
-- Tuần 1 — `v0.1`: ứng dụng cục bộ chạy end-to-end với mock WebSocket, hai hướng và fixture.
-- Tuần 2 — `v0.2`: hoàn thiện kiểm tra giao thức, timeout, lỗi và chạy lại phiên; kiểm thử thủ công theo checklist.
-- Tuần 3 — `v0.3`: thu CSV theo 4 kích thước chunk, tổng hợp số liệu và biểu đồ.
-- Tuần 4 — `v1.0`: hoàn thiện trải nghiệm demo, tài liệu, nghiệm thu và báo cáo; tạo tag phát hành.
+- Mốc đầu — hôm nay: `v0.1` đã được đưa lên GitHub, gồm app WebSocket mô phỏng chạy end-to-end và tài liệu dự án.
+- Tuần 1: ổn định hai chiều, phiên, lỗi/timeout và luồng retry; mỗi phần hoàn tất được commit và đẩy ngay.
+- Tuần 2 — hạn bàn giao thứ Bảy tuần sau: hoàn thiện phép đo 4 kích thước chunk, thống kê/biểu đồ, checklist nghiệm thu và báo cáo; phát hành `v1.0`.
 
-## Nhịp GitHub hàng tuần
+## Nhịp GitHub liên tục
 
-Sau khi tạo GitHub repository và cấu hình `origin`, cuối mỗi tuần:
+Đẩy mỗi thay đổi ngay sau khi hoàn tất một phần việc có thể chạy và xem xét được, không chờ hết tuần. Sau khi remote đã cấu hình:
 
 ```bash
-git remote add origin <github-repository-url>    # chỉ chạy lần đầu
+git remote add origin <github-repository-url>    # chỉ chạy lần đầu nếu chưa có origin
 git status
 git add .
-git commit -m "week-1: runnable websocket mock"  # đổi message theo tuần
-git push -u origin main                         # tuần sau chỉ cần git push
-git tag v0.1                                    # đổi tag thành v0.2, v0.3, v1.0
-git push origin v0.1                            # push tag của tuần đó
+git commit -m "feat: <phần việc đã hoàn tất>"
+git push -u origin main                         # lần đầu; sau đó dùng git push
 ```
 
-Không đưa `.env`, khóa API hoặc dữ liệu cá nhân lên repository. Ghi kết quả kiểm thử và số đo của tuần trong `TASKS.md`/báo cáo để tiến độ commit có bằng chứng tương ứng.
+Tạo tag `v0.1` hôm nay và `v1.0` khi chốt bản nộp. Không đưa `.env`, khóa API hoặc dữ liệu cá nhân lên repository. Ghi kết quả kiểm thử và số đo ngay sau mỗi lần đo để lịch sử GitHub phản ánh tiến độ thực.
 
