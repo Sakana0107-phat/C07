@@ -11,9 +11,9 @@
 
 ### Buổi 1 — Chạy lại mốc `v0.1` và sửa lỗi chặn demo
 
-- Làm theo README trên môi trường Node.js sạch; xác nhận dependency, trang web và kết nối WebSocket hoạt động.
-- **Kiểm tra hoàn tất:** server mở trên localhost, fixture tải được, một hội thoại Việt → Anh và một hội thoại Anh → Việt đều hiển thị kết quả.
-- **Push:** chỉ sửa các lỗi phát hiện; ghi rõ kết quả chạy vào README.
+- Chạy theo README bằng Node.js trực tiếp và bằng Docker Compose; xác nhận port mapping, HTTP và WebSocket hoạt động.
+- **Kiểm tra hoàn tất:** server mở ở localhost, fixture tải được, hai hướng hiển thị kết quả trong cả hai chế độ chạy; container không chứa `.env`.
+- **Push:** cập nhật hướng dẫn Docker và ghi rõ kết quả chạy vào README.
 
 ### Buổi 2 — Quản lý vòng đời phiên
 
@@ -90,4 +90,5 @@ Kích thước chunk giả lập ảnh hưởng thế nào đến độ trễ tr
 |---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|
 
 Trong chế độ mock, độ chính xác dự kiến luôn bằng 100% vì kết quả tra fixture. Đây là kiểm tra tính đúng luồng và đối chứng, không phải đánh giá chất lượng mô hình AI. Kích thước chunk chỉ cho phép kết luận về overhead và latency của demo mô phỏng.
+
 

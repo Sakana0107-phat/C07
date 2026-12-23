@@ -10,6 +10,18 @@
 4. Chạy `npm start`.
 5. Mở `http://localhost:3000`, chọn hướng/ngữ cảnh/kích thước chunk và nhấn **Bắt đầu phiên**.
 
+## Chạy bằng Docker
+
+Cài Docker Desktop, mở terminal tại thư mục dự án rồi chạy:
+
+```bash
+docker compose up --build
+```
+
+Mở `http://localhost:3000`. Dừng container bằng `Ctrl+C`, hoặc chạy `docker compose down` ở terminal khác.
+
+Trong cấu hình này, server lắng nghe trên `0.0.0.0:3000` bên trong container; Docker chỉ ánh xạ cổng ra `127.0.0.1:3000` trên máy host. WebSocket dùng chung cổng HTTP 3000 và endpoint `/ws`. Các thời gian mô phỏng được truyền qua biến môi trường trong Compose. Không có dữ liệu hội thoại thật được gửi ra ngoài.
+
 Ứng dụng dùng `AI_API_KEY` như biến môi trường dành cho adapter AI trong tương lai. Chế độ mô phỏng hiện tại không cần khóa và không sử dụng khóa. Không nhập khóa vào giao diện, không đưa khóa vào GitHub.
 
 ## Chức năng hiện có
@@ -19,6 +31,13 @@
 - Server mô phỏng tuần tự ASR → dịch → TTS với độ trễ cấu hình.
 - Hiển thị transcript, bản dịch, kích thước payload, độ trễ từng bước và round-trip phía client.
 - Tải số đo chunk trong phiên thành CSV.
+
+## Kiến thức mạng được áp dụng
+
+- Docker Compose tạo và quản lý container chạy server Node.js.
+- Port mapping nối cổng 3000 của host với cổng 3000 trong container.
+- WebSocket upgrade hoạt động qua cùng endpoint HTTP `/ws` sau khi client mở kết nối.
+- Cấu hình runtime được truyền bằng environment variables; dữ liệu fixture được đóng gói trong image.
 
 ## Giới hạn
 
@@ -43,4 +62,5 @@ git push -u origin main                         # lần đầu; sau đó dùng g
 ```
 
 Tạo tag `v0.1` hôm nay và `v1.0` khi chốt bản nộp. Không đưa `.env`, khóa API hoặc dữ liệu cá nhân lên repository. Ghi kết quả kiểm thử và số đo ngay sau mỗi lần đo để lịch sử GitHub phản ánh tiến độ thực.
+
 

@@ -9,6 +9,7 @@ import { WebSocketServer, WebSocket } from 'ws';
 try { process.loadEnvFile(); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 const root = path.dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT || 3000);
+const host = process.env.HOST || '127.0.0.1';
 const mockMode = process.env.MOCK_MODE ?? 'true';
 const delays = {
   asr: Number(process.env.MOCK_ASR_DELAY_MS || 150),
@@ -133,5 +134,6 @@ wss.on('connection', ws => {
   });
 });
 
-server.listen(port, '127.0.0.1', () => console.log(`Mock speech translator ready at http://localhost:${port}`));
+server.listen(port, host, () => console.log(`Mock speech translator ready at http://localhost:${port}`));
+
 

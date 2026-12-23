@@ -1,0 +1,13 @@
+services:
+  bridge:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      MOCK_MODE: "true"
+      MOCK_ASR_DELAY_MS: ${MOCK_ASR_DELAY_MS:-150}
+      MOCK_TRANSLATION_DELAY_MS: ${MOCK_TRANSLATION_DELAY_MS:-100}
+      MOCK_TTS_DELAY_MS: ${MOCK_TTS_DELAY_MS:-200}
+
